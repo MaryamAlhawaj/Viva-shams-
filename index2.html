@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>IT8520 Viva HQ</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:#0a0a0f;color:#e8e8f0;font-family:'Syne',sans-serif;line-height:1.6;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(10,10,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid #1e1e2e;display:flex;align-items:center;padding:0 24px;height:52px;overflow-x:auto;scrollbar-width:none;}
+nav::-webkit-scrollbar{display:none;}
+.nav-logo{font-family:'JetBrains Mono',monospace;font-size:12px;color:#e63946;white-space:nowrap;margin-right:28px;letter-spacing:1px;flex-shrink:0;}
+nav a{color:#6b6b80;text-decoration:none;font-size:13px;white-space:nowrap;padding:0 14px;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:color .2s,border-color .2s;flex-shrink:0;}
+nav a:hover{color:#e8e8f0;border-color:#e63946;}
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 24px 60px;position:relative;overflow:hidden;}
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(230,57,70,.13) 0%,transparent 60%);pointer-events:none;}
+.hero-badge{font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b6b80;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;}
+.hero h1{font-size:clamp(40px,8vw,82px);font-weight:800;line-height:1.05;margin-bottom:16px;}
+.hero h1 em{font-style:italic;background:linear-gradient(135deg,#e63946,#f4a261);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{color:#6b6b80;font-size:17px;max-width:560px;margin-bottom:48px;}
+.cd-wrap{background:#111118;border:1px solid #1e1e2e;border-radius:16px;padding:28px 40px;margin-bottom:40px;}
+.cd-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:#6b6b80;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px;}
+.countdown{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;}
+.cu{text-align:center;min-width:64px;}
+.cu-n{font-family:'JetBrains Mono',monospace;font-size:48px;font-weight:600;color:#e63946;line-height:1;display:block;}
+.cu-l{font-size:11px;color:#6b6b80;text-transform:uppercase;letter-spacing:1px;margin-top:6px;}
+.cd-status{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#06d6a0;}
+.danger-bar{background:linear-gradient(135deg,rgba(230,57,70,.12),rgba(244,162,97,.08));border:1px solid rgba(230,57,70,.3);border-radius:12px;padding:8px 20px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#e63946;letter-spacing:1px;max-width:460px;}
+.sec{padding:80px 24px;}
+.ci{max-width:860px;margin:0 auto;}
+.sec-title{font-size:13px;font-family:'JetBrains Mono',monospace;color:#6b6b80;letter-spacing:3px;text-transform:uppercase;margin-bottom:32px;display:flex;align-items:center;gap:12px;}
+.sec-title::after{content:'';flex:1;height:1px;background:#1e1e2e;}
+.doc-card{background:#111118;border:1px solid #1e1e2e;border-radius:20px;padding:40px;display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start;}
+.doc-img{width:200px;height:220px;border-radius:16px;object-fit:cover;object-position:top;border:2px solid #e63946;}
+.doc-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:#e63946;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;}
+.doc-name{font-size:32px;font-weight:800;margin-bottom:6px;}
+.doc-role{color:#6b6b80;font-size:14px;margin-bottom:20px;}
+.doc-desc{font-size:15px;line-height:1.7;color:#c8c8d8;}
+.doc-desc strong{color:#e63946;}
+.doc-desc em{font-style:italic;color:#f4a261;}
+.quick-grid{max-width:860px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;}
+.qc{background:#111118;border:1px solid #1e1e2e;border-radius:14px;padding:20px 18px;text-decoration:none;transition:border-color .2s,transform .2s;display:block;}
+.qc:hover{border-color:#e63946;transform:translateY(-2px);}
+.qc .ic{font-size:28px;margin-bottom:10px;}
+.qc-t{font-size:15px;font-weight:700;color:#e8e8f0;margin-bottom:4px;}
+.qc-s{font-size:12px;color:#6b6b80;}
+.csec{padding:80px 24px;border-top:1px solid #1e1e2e;}
+.cell{background:#111118;border:1px solid #1e1e2e;border-radius:14px;margin-bottom:24px;overflow:hidden;}
+.cell-hdr{padding:14px 20px;border-bottom:1px solid #1e1e2e;display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none;}
+.cell-hdr:hover{background:rgba(255,255,255,.02);}
+.cnum{font-family:'JetBrains Mono',monospace;font-size:11px;color:#e63946;background:rgba(230,57,70,.1);padding:3px 8px;border-radius:6px;white-space:nowrap;}
+.ctitle{font-size:15px;font-weight:700;flex:1;}
+.ctog{color:#6b6b80;font-size:18px;transition:transform .3s;flex-shrink:0;}
+.ctog.open{transform:rotate(180deg);}
+.cell-body{display:none;padding:20px;}
+.cell-body.open{display:block;}
+.cell-body pre{background:#0d0d14;border:1px solid #1e1e2e;border-radius:10px;padding:16px;overflow-x:auto;margin-bottom:16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.6;color:#b8c8e8;white-space:pre-wrap;word-break:break-word;}
+.explain{font-size:14px;line-height:1.8;color:#c0c0d0;}
+.explain h4{color:#ffd166;margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:1px;}
+.explain ul{padding-left:18px;margin:8px 0;}
+.explain li{margin-bottom:6px;}
+.hl{color:#f4a261;font-weight:600;}
+.out{background:rgba(6,214,160,.05);border:1px solid rgba(6,214,160,.2);border-radius:8px;padding:12px 16px;margin-top:12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#06d6a0;white-space:pre-wrap;}
+code{font-family:'JetBrains Mono',monospace;background:rgba(76,201,240,.08);padding:2px 6px;border-radius:4px;color:#4cc9f0;font-size:12px;}
+.qa{border:1px solid #1e1e2e;border-radius:14px;margin-bottom:16px;overflow:hidden;background:#111118;}
+.qa-q{padding:16px 20px;cursor:pointer;display:flex;align-items:flex-start;gap:12px;font-size:15px;font-weight:700;transition:background .2s;user-select:none;}
+.qa-q:hover{background:rgba(255,255,255,.03);}
+.qa-badge{font-family:'JetBrains Mono',monospace;font-size:11px;color:#4cc9f0;background:rgba(76,201,240,.1);padding:3px 8px;border-radius:6px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.qa-arr{margin-left:auto;color:#6b6b80;transition:transform .3s;flex-shrink:0;font-size:18px;}
+.qa-arr.open{transform:rotate(180deg);}
+.qa-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;font-size:14px;line-height:1.8;color:#c0c0d0;padding:0 20px;}
+.qa-a.open{max-height:3000px;padding:0 20px 18px;}
+.qa-a .hl{color:#f4a261;font-weight:600;}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;}
+.nc{background:#111118;border:1px solid #1e1e2e;border-radius:14px;padding:20px;transition:border-color .2s;}
+.nc:hover{border-color:#4cc9f0;}
+.nc-v{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:600;color:#ffd166;line-height:1;margin-bottom:6px;}
+.nc-l{font-size:13px;color:#6b6b80;}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;}
+.tc{background:#111118;border:1px solid #1e1e2e;border-radius:16px;padding:28px 24px;transition:border-color .2s;}
+.tc:hover{border-color:#06d6a0;}
+.ta{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1a1a2e,#16213e);border:2px solid #1e1e2e;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:#e8e8f0;margin-bottom:16px;}
+.tn{font-size:18px;font-weight:800;margin-bottom:4px;}
+.tid{font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b6b80;margin-bottom:12px;}
+.trole{font-size:13px;font-weight:700;color:#f4a261;margin-bottom:14px;}
+.tl{list-style:none;font-size:13px;color:#a0a0b8;line-height:1.9;}
+.tl li::before{content:'-> ';color:#e63946;}
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+thead tr{border-bottom:2px solid #1e1e2e;}
+th{text-align:left;padding:12px 16px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b6b80;letter-spacing:1px;text-transform:uppercase;}
+tbody tr{border-bottom:1px solid #1e1e2e;transition:background .15s;}
+tbody tr:hover{background:rgba(255,255,255,.02);}
+td{padding:14px 16px;color:#c0c0d0;}
+.td-id{font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b6b80;}
+.ref{background:#111118;border:1px solid #1e1e2e;border-radius:12px;padding:16px 20px;margin-bottom:10px;display:flex;gap:16px;align-items:flex-start;}
+.rn{font-family:'JetBrains Mono',monospace;font-size:12px;color:#e63946;background:rgba(230,57,70,.1);padding:3px 8px;border-radius:6px;flex-shrink:0;margin-top:2px;}
+.rt{font-size:13px;line-height:1.7;color:#b0b0c8;}
+.rt a{color:#4cc9f0;text-decoration:none;}
+@media(max-width:640px){.doc-card{grid-template-columns:1fr;}.doc-img{width:140px;height:160px;}.cu-n{font-size:34px;}.cd-wrap{padding:20px 16px;}}
+</style>
+</head>
+<body>
+<nav>
+  <span class="nav-logo">IT8520 / VIVA HQ</span>
+  <a href="#hero">Home</a>
+  <a href="#notebook">Notebook</a>
+  <a href="#dataqna">Data Q&amp;A</a>
+  <a href="#modelsqna">Models Q&amp;A</a>
+  <a href="#idsqna">IDS Q&amp;A</a>
+  <a href="#attacksqna">Attacks Q&amp;A</a>
+  <a href="#keynumbers">Key Numbers</a>
+  <a href="#team">Team</a>
+  <a href="#references">References</a>
+</nav>
+<section id="hero" class="hero">
+  <p class="hero-badge">202202093 &middot; IT8520 &middot; Digital Transformation &middot; Bahrain Polytechnic</p>
+  <h1>Your Viva <em>Survival</em> Kit.</h1>
+  <p class="hero-sub">Everything you need to walk in confident. Q&amp;A, notebook explained, key numbers, team contributions, references and a very real countdown.</p>
+  <div class="cd-wrap">
+    <p class="cd-label">Time until viva &mdash; June 4, 2026 at 10:00 AM</p>
+    <div class="countdown">
+      <div class="cu"><span class="cu-n" id="cd-d">--</span><span class="cu-l">days</span></div>
+      <div class="cu"><span class="cu-n" id="cd-h">--</span><span class="cu-l">hrs</span></div>
+      <div class="cu"><span class="cu-n" id="cd-m">--</span><span class="cu-l">min</span></div>
+      <div class="cu"><span class="cu-n" id="cd-s">--</span><span class="cu-l">sec</span></div>
+    </div>
+    <p class="cd-status" id="cd-status">Calculating...</p>
+  </div>
+  <div class="danger-bar">&#9888; THREAT LEVEL: CRITICAL</div>
+</section>
+<section class="sec" id="doctor">
+<div class="ci">
+  <p class="sec-title">The Examiner</p>
+  <div class="doc-card">
+    <img class="doc-img" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCAHCAZADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5UooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA9uuP2Q/iNawPNI+h7UGTi9P/xFZP8AwzT44/v6P/4F/wD2Nfduuf8AIIuv+uZrzgUm7DPlj/hmnxx/e0f/AMC//saX/hmnxx/f0f8A8C//ALGvqekzU8zCx8s/8M0+OP7+j/8AgX/9jSf8M0+OP72j/wDgX/8AY19T0uKOZhY+V/8Ahmrxx/e0j/wL/wDsaP8Ahmrxx/e0f/wL/wDsa+qMUmKOZhY+WP8Ahmrxx/e0f/wL/wDsaP8Ahmrxx/e0f/wL/wDsa+p8UUczCx8sf8M0+OP7+j/+Bf8A9jR/wzT44/v6P/4F/wD2NfU4oFHMwsfLP/DNPjj+/o//AIF//Y0f8M0+OP7+j/8AgX/9jX1PRRzMLHyx/wAM0+OP7+j/APgX/wDY0f8ADNPjj+/o/wD4F/8A2NfVGKMUczCx8r/8M0+OP7+j/wDgX/8AY0f8M0eOf72j/wDgX/8AY19UUUczCx8r/wDDNHjn+9o//gX/APY0f8M0eOf72j/+Bf8A9jX1RRRdhY+V/wDhmjxz/e0f/wAC/wD7Gl/4Zn8c/wB/R/8AwM/+xr6np4o5mFj5V/4Zm8c/39H/APAz/wCxo/4Zm8c/39H/APAz/wCxr6qoo5mFj5V/4Zm8c/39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" alt="Dr. Shams UlArfeen"/>
+    <div>
+      <p class="doc-tag">Viva Examiner</p>
+      <h2 class="doc-name">Dr. Shams UlArfeen</h2>
+      <p class="doc-role">Lecturer &middot; IT8520 Digital Transformation &middot; Bahrain Polytechnic</p>
+      <p class="doc-desc">
+        Do <strong>NOT</strong> underestimate this man. He has 100+ questions and will pick the ones you skipped.
+        He reads every line of code. He will ask what <strong>random_state=42</strong> does.
+        He WILL ask you to explain every function you wrote.<br><br>
+        He is COMING for you. Feature engineering was your section.
+        Expect: <em>&ldquo;What is corr.iloc[i,j] doing exactly?&rdquo;</em> and
+        <em>&ldquo;Why threshold 0.9 and not 0.95?&rdquo;</em>
+        Study. Every. Single. Line.
+      </p>
+    </div>
+  </div>
+</div>
+</section>
+<section style="padding:20px 24px 60px;">
+<div style="max-width:860px;margin:0 auto;">
+  <p class="sec-title">Navigate</p>
+  <div class="quick-grid">
+    <a href="#notebook" class="qc"><div class="ic">&#128211;</div><div class="qc-t">Notebook</div><div class="qc-s">All cells explained</div></a>
+    <a href="#dataqna" class="qc"><div class="ic">&#128202;</div><div class="qc-t">Data Q&amp;A</div><div class="qc-s">Preprocessing questions</div></a>
+    <a href="#modelsqna" class="qc"><div class="ic">&#129302;</div><div class="qc-t">Models Q&amp;A</div><div class="qc-s">All 5 models</div></a>
+    <a href="#idsqna" class="qc"><div class="ic">&#128737;</div><div class="qc-t">IDS Q&amp;A</div><div class="qc-s">ids.py deep dive</div></a>
+    <a href="#attacksqna" class="qc"><div class="ic">&#9876;</div><div class="qc-t">Attacks Q&amp;A</div><div class="qc-s">Lab &amp; attacks</div></a>
+    <a href="#keynumbers" class="qc"><div class="ic">&#128204;</div><div class="qc-t">Key Numbers</div><div class="qc-s">Memorize cold</div></a>
+    <a href="#team" class="qc"><div class="ic">&#128101;</div><div class="qc-t">Team</div><div class="qc-s">Who did what</div></a>
+    <a href="#references" class="qc"><div class="ic">&#128218;</div><div class="qc-t">References</div><div class="qc-s">APA citations</div></a>
+  </div>
+</div>
+</section>
+<section class="csec" id="notebook">
+<div class="ci">
+<p class="sec-title">Notebook &mdash; All Cells Explained</p>
+
+<div class="cell">
+  <div class="cell-hdr" onclick="tog(this)">
+    <span class="cnum">Cell 1</span><span class="ctitle">Mount Drive &amp; Import Libraries</span><span class="ctog">&#9662;</span>
+  </div>
+  <div class="cell-body">
+<pre>from google.colab import drive
+drive.mount('/content/drive')
+import pandas as pd
+import numpy as np
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+from sklearn.preprocessing import LabelEncoder, StandardScaler
+from sklearn.model_selection import train_test_split
+from imblearn.over_sampling import SMOTE
+import warnings
+warnings.filterwarnings("ignore")</pre>
+    <div class="explain">
+      <h4>Every import explained</h4>
+      <ul>
+        <li><span class="hl">drive.mount('/content/drive')</span> &mdash; Connects Colab to Google Drive so CSV files stored there are accessible. Without this, Colab cannot see your files.</li>
+        <li><span class="hl">pandas (pd)</span> &mdash; Reads CSV files into DataFrames (tables). Used for loading, merging, filtering, and inspecting data.</li>
+        <li><span class="hl">numpy (np)</span> &mdash; Fast math on arrays. Used for np.inf, np.nan, np.triu, quantile calculations.</li>
+        <li><span class="hl">variance_inflation_factor</span> &mdash; Statistical tool from statsmodels. Detects multicollinearity &mdash; when one feature can be predicted from others.</li>
+        <li><span class="hl">LabelEncoder</span> &mdash; Converts text labels (Benign, SYN_Flood...) to integers (0,1,2...). ML models only understand numbers.</li>
+        <li><span class="hl">StandardScaler</span> &mdash; Rescales features to mean=0, std=1 so large-range features don't dominate.</li>
+        <li><span class="hl">train_test_split</span> &mdash; Splits data into 80% train / 20% test with stratification.</li>
+        <li><span class="hl">SMOTE</span> &mdash; Creates synthetic minority class samples to fix class imbalance. Not duplication &mdash; interpolation.</li>
+        <li><span class="hl">warnings.filterwarnings("ignore")</span> &mdash; Suppresses harmless deprecation warnings. Keeps output clean.</li>
+      </ul>
+      <div class="out">Libraries are successfully imported</div>
+    </div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-hdr" onclick="tog(this)">
+    <span class="cnum">Cell 2</span><span class="ctitle">Load CSVs, Assign Labels &amp; Merge</span><span class="ctog">&#9662;</span>
+  </div>
+  <div class="cell-body">
+<pre>df_benign    = pd.read_csv(".../FINALBENIGNPACKETS.pcap_Flow.csv")
+df_slowloris = pd.read_csv(".../FINALv3SLOWLORISATTACK.pcap_Flow.csv")
+df_udpflood  = pd.read_csv(".../FINALv3UDPFLOOD.pcap_Flow.csv")
+df_synflood  = pd.read_csv(".../TESTv3SYNFLOOD.pcap_Flow.csv")
+df_httpflood = pd.read_csv(".../FINALv3HTTPFLOOD.pcap_Flow.csv")
+
+df_benign["Label"]    = "Benign"
+df_slowloris["Label"] = "Slowloris"
+df_udpflood["Label"]  = "UDP_Flood"
+df_synflood["Label"]  = "SYN_Flood"
+df_httpflood["Label"] = "HTTP_Flood"
+
+df_final = pd.concat([df_benign, df_slowloris, df_udpflood,
+                      df_synflood, df_httpflood], ignore_index=True)
+
+weird_ips = ['0.0.0.0', '::', '192.168.104.1', '8.6.0.1']
+weird_rows = df_final[
+    (df_final['Src IP'].isin(weird_ips)) |
+    (df_final['Dst IP'].isin(weird_ips))]
+df_final = df_final.drop(weird_rows.index).reset_index(drop=True)
+df_final = df_final.sample(frac=1, random_state=42).reset_index(drop=True)</pre>
+    <div class="explain">
+      <h4>Line by line</h4>
+      <ul>
+        <li><span class="hl">pd.read_csv()</span> &mdash; Reads each CSV (output of CICFlowMeter from PCAP files) into a DataFrame. Each has 83 columns of network flow statistics.</li>
+        <li><span class="hl">df["Label"] = "Benign"</span> &mdash; Adds a new column naming the traffic type. This is the target the AI learns to predict.</li>
+        <li><span class="hl">pd.concat(..., ignore_index=True)</span> &mdash; Stacks all 5 tables into one. <code>ignore_index=True</code> resets row numbers starting from 0.</li>
+        <li><span class="hl">weird_ips removal</span> &mdash; CICFlowMeter creates artifact rows with loopback/gateway IPs. These 24 rows are invalid and removed.</li>
+        <li><span class="hl">sample(frac=1, random_state=42)</span> &mdash; Shuffles all rows. <code>frac=1</code> = use 100% of rows. <code>random_state=42</code> seeds the RNG for reproducibility. The number 42 is arbitrary convention.</li>
+        <li><span class="hl">reset_index(drop=True)</span> &mdash; Resets row indices after dropping rows so they're consecutive again.</li>
+      </ul>
+      <div class="out">Benign: (38008, 84)  |  Slowloris: (12075, 84)
+UDP Flood: (13152, 84)  |  SYN Flood: (12492, 84)  |  HTTP Flood: (19426, 84)
+Combined: (95153, 84)  |  Weird rows removed: 24
+Final labeled dataset saved successfully!</div>
+    </div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-hdr" onclick="tog(this)">
+    <span class="cnum">Cell 3</span><span class="ctitle">Feature Engineering &mdash; 5 Stages, 83 &#8594; 28 Features</span><span class="ctog">&#9662;</span>
+  </div>
+  <div class="cell-body">
+<pre>X = df.drop('Label', axis=1)
+y = df['Label']
+
+# Stage 1: Remove leakage features
+leakage = ['Flow ID','Src IP','Dst IP','Src Port','Dst Port','Timestamp']
+X = X.drop(columns=[c for c in leakage if c in X.columns])  # 83 -> 77
+
+# Stage 2: Handle infinite and NaN values
+num = X.select_dtypes(include=[np.number]).columns
+X[num] = X[num].replace([np.inf, -np.inf], np.nan)
+for col in num:
+    X[col] = X[col].fillna(X[col].median())
+
+# Stage 3: Remove highly correlated pairs (r > 0.9)
+corr = X.corr().abs()
+upper_tri = corr.where(np.triu(np.ones(corr.shape), k=1).astype(bool))
+to_drop = [col for col in upper_tri.columns if any(upper_tri[col] > 0.9)]
+X = X.drop(columns=to_drop)  # 77 -> 46
+
+# Stage 4: VIF filtering (VIF > 10)
+num_vif = X.select_dtypes(include=[np.number]).astype(float)
+vif = pd.DataFrame()
+vif["Feature"] = num_vif.columns
+vif["VIF"] = [variance_inflation_factor(num_vif.values, i)
+              for i in range(len(num_vif.columns))]
+noises = vif[vif["VIF"] > 10]["Feature"].tolist()
+X = X.drop(columns=noises)  # 46 -> 28
+
+# Stage 5: Categorical encoding (none found in our case)
+categorical_cols = X.select_dtypes(include=['object']).columns</pre>
+    <div class="explain">
+      <h4>5 stages explained line by line</h4>
+      <ul>
+        <li><span class="hl">Stage 1 &mdash; Leakage removal (83&#8594;77):</span> Flow ID, Src IP, Dst IP, Src Port, Dst Port, Timestamp are session identifiers. Keeping them causes the model to memorize lab IPs instead of learning attack patterns &mdash; data leakage. Removed 6 features.</li>
+        <li><span class="hl">Stage 2 &mdash; NaN/Inf:</span> CICFlowMeter generates inf when flow duration = 0 (division by zero in rates). <code>replace([np.inf, -np.inf], np.nan)</code> converts them. <code>fillna(median())</code> fills with median. Median chosen over mean because network traffic is skewed.</li>
+        <li><span class="hl">Stage 3 &mdash; Correlation &gt;0.9 (77&#8594;46):</span> <code>corr.iloc[i,j]</code> = Pearson correlation between feature at row i and column j. Value 0 = no relation, 1 = identical. <code>np.triu(..., k=1)</code> keeps only the upper triangle to check each pair once (the matrix is symmetric). Features with r&gt;0.9 are nearly duplicates. Removed 33.</li>
+        <li><span class="hl">Stage 4 &mdash; VIF &gt;10 (46&#8594;28):</span> <code>variance_inflation_factor(num_vif.values, i)</code> measures how much feature i can be predicted from ALL other features. VIF=1 = independent. VIF&gt;10 = mostly redundant. Removed 16.</li>
+        <li><span class="hl">Stage 5:</span> Checks for remaining text columns. None found in our dataset. OneHotEncoder pipeline included as a safeguard for future datasets.</li>
+      </ul>
+      <div class="out">Leakage removed: 6  |  Correlated removed: 33  |  VIF removed: 16
+Categorical encoded: 0
+FINAL FEATURES: 28</div>
+    </div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-hdr" onclick="tog(this)">
+    <span class="cnum">Cell 4</span><span class="ctitle">Full Preprocessing Pipeline</span><span class="ctog">&#9662;</span>
+  </div>
+  <div class="cell-body">
+<pre>df = pd.read_csv(".../finalized_engineered_dataset.csv")
+
+# 1. Check missing values
+miss = df.isnull().sum()
+print("Total missing:", miss.sum())   # 0
+
+# 2. Check infinite values
+num_df = df.select_dtypes(include=['int64','float64'])
+print("Total inf:", np.isinf(num_df).sum().sum())  # 0
+
+# 3. Strip column name spaces
+df.columns = df.columns.str.strip()
+
+# 4. Remove duplicates
+print("Duplicates before:", df.duplicated().sum())  # 19918
+df = df.drop_duplicates()                            # 95129 -> 75211
+
+# 5. Check class distribution
+print(df['Label'].value_counts())
+
+# 6. Label Encoding
+le = LabelEncoder()
+df['Label'] = le.fit_transform(df['Label'])
+# Benign=0, HTTP_Flood=1, SYN_Flood=2, Slowloris=3, UDP_Flood=4
+
+# 7. Separate X and y
+X = df.drop('Label', axis=1)
+y = df['Label']
+
+# 8. Outlier detection (IQR) - KEPT intentionally
+Q1, Q3 = X.quantile(0.25), X.quantile(0.75)
+outliers = ((X < Q1 - 1.5*(Q3-Q1)) | (X > Q3 + 1.5*(Q3-Q1))).sum()
+
+# 9. Train/Test split 80/20 stratified
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y)
+
+# 10. StandardScaler (fit on train only!)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test  = scaler.transform(X_test)
+
+# 11. SMOTE on training ONLY
+smote = SMOTE(random_state=42)
+X_train, y_train = smote.fit_resample(X_train, y_train)</pre>
+    <div class="explain">
+      <h4>11 steps explained</h4>
+      <ul>
+        <li><span class="hl">Missing = 0:</span> Dataset was complete. Essential to check &mdash; missing values cause errors during model.fit().</li>
+        <li><span class="hl">Infinite = 0:</span> Already handled in feature engineering. Double-checking here.</li>
+        <li><span class="hl">str.strip():</span> Removes hidden spaces from column names. " Fwd Pkts" (space before) != "Fwd Pkts". Would cause KeyError when referenced.</li>
+        <li><span class="hl">drop_duplicates():</span> Removed 19,918 duplicate rows. Repeated flows bias the model &mdash; it overlearns them. 95,129 &#8594; 75,211.</li>
+        <li><span class="hl">LabelEncoder alphabetical: Benign=0, HTTP_Flood=1, SYN_Flood=2, Slowloris=3, UDP_Flood=4.</span></li>
+        <li><span class="hl">Outliers KEPT:</span> SYN Flood = extreme packets/sec. UDP Flood = extreme bytes/sec. These ARE the attack signatures. Removing them deletes what we need to detect. StandardScaler reduces their numerical impact instead.</li>
+        <li><span class="hl">stratify=y:</span> Ensures each class has the same ratio in both train and test sets. Critical for imbalanced data.</li>
+        <li><span class="hl">fit_transform(X_train) vs transform(X_test):</span> Scaler learns mean &amp; std FROM training data only. Applying fit on test data would be leakage.</li>
+        <li><span class="hl">SMOTE after split, training only:</span> Creates synthetic minority samples by interpolation. Test set kept untouched to reflect real distribution. All 5 classes &#8594; 16,305 each.</li>
+      </ul>
+      <div class="out">Missing: 0  |  Infinite: 0  |  Duplicates removed: 19,918
+95,129 -> 75,211 rows
+
+Before SMOTE: Benign=16305 | HTTP=13873 | SYN=10509 | Slow=9980 | UDP=9501
+After  SMOTE: All classes = 16,305 each
+
+X_train: (81525, 28)  |  X_test: (15043, 28)</div>
+    </div>
+  </div>
+</div>
+
+<div class="cell">
+  <div class="cell-hdr" onclick="tog(this)">
+    <span class="cnum">Cells 5&ndash;9</span><span class="ctitle">All 5 ML Models &mdash; Code &amp; Parameters</span><span class="ctog">&#9662;</span>
+  </div>
+  <div class="cell-body">
+<pre>results = {}
+
+def evaluate_model(name, model, X_tr, X_te, y_tr, y_te):
+    model.fit(X_tr, y_tr)         # TRAINING
+    y_pred = model.predict(X_te)  # TESTING on unseen data
+    acc = accuracy_score(y_te, y_pred)
+    f1  = f1_score(y_te, y_pred, average='weighted')
+    results[name] = acc
+    print(classification_report(y_te, y_pred,
+          target_names=['Benign','HTTP_Flood','SYN_Flood','Slowloris','UDP_Flood']))
+    sns.heatmap(confusion_matrix(y_te, y_pred), annot=True, fmt='d', cmap='Blues')
+    return model
+
+# Model 1: Logistic Regression
+lr = LogisticRegression(max_iter=100, random_state=42)
+# Accuracy: 0.9901
+
+# Model 2: Decision Tree
+dt = DecisionTreeClassifier(max_depth=4, min_samples_split=20,
+                              min_samples_leaf=10, random_state=42)
+# Accuracy: 0.9509
+
+# Model 3: Random Forest -- BEST
+rf = RandomForestClassifier(n_estimators=100, random_state=42)
+# Accuracy: 0.9997
+
+# Model 4: SVM
+svm = SVC(kernel='rbf', C=1.0, gamma='scale', random_state=42)
+# Accuracy: 0.9866
+
+# Model 5: KNN
+knn = KNeighborsClassifier(n_neighbors=5)
+# Accuracy: 0.9994</pre>
+    <div class="explain">
+      <h4>Every model &amp; parameter</h4>
+      <ul>
+        <li><span class="hl">evaluate_model() function:</span> Defined once, used for all 5. model.fit() = training phase. model.predict() = testing on 15,043 unseen samples. classification_report prints per-class precision, recall, F1. confusion_matrix heatmap shows which classes get confused.</li>
+        <li><span class="hl">Logistic Regression max_iter=100:</span> Linear model. Draws straight decision boundaries. max_iter=100 allows 100 gradient descent steps. Lowest performer (0.9901) because network traffic patterns are not linearly separable.</li>
+        <li><span class="hl">Decision Tree max_depth=4:</span> Learns if-else rules. Depth limited to 4 levels to prevent overfitting. min_samples_split=20: need 20 rows to split a node. min_samples_leaf=10: leaf must have 10 rows. Lowest accuracy (0.9509) because the depth cap limits learning.</li>
+        <li><span class="hl">Random Forest n_estimators=100:</span> 100 independent trees, majority vote. Each tree trained on random row sample and random feature subset. Overcomes overfitting through aggregation. BEST: 0.9997 (2 errors out of 15,043).</li>
+        <li><span class="hl">SVM kernel='rbf':</span> RBF kernel maps data to higher-dimensional space for non-linear separation. C=1.0 regularization. gamma='scale' = 1/(n_features * var). Slowest training at 44s due to O(n^2) complexity. 0.9866.</li>
+        <li><span class="hl">KNN n_neighbors=5:</span> Majority vote of 5 nearest training samples. No real training phase &mdash; just stores data. Fast to fit (0.005s) but slow to predict on large datasets. 2nd best: 0.9994.</li>
+      </ul>
+      <div class="out">Random Forest       0.9997   BEST (only 2 errors)
+KNN                 0.9994
+Logistic Regression 0.9901
+SVM                 0.9866   (44s training)
+Decision Tree       0.9509   lowest (depth=4 intentional)</div>
+    </div>
+  </div>
+</div>
+
+</div>
+</section>
+<section class="csec" id="dataqna">
+<div class="ci">
+<p class="sec-title">Data Q&amp;A</p>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q1</span><span>What is SMOTE and why did you use it?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">SMOTE = <span class="hl">Synthetic Minority Over-sampling Technique</span>. Dataset was imbalanced: Benign=20,381 but Slowloris=11,877. Without balancing, the model would be biased toward the majority class and miss minority attacks.<br><br>SMOTE creates <span class="hl">synthetic realistic samples</span> for minority classes by interpolating between existing ones &mdash; NOT simple duplication. It finds k-nearest neighbors of a minority sample and creates new points along lines between them.<br><br><span class="hl">Critical:</span> Applied ONLY to training data, AFTER the split. Test set never touched so evaluation reflects real distribution. All 5 classes balanced to 16,305 each.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q2</span><span>Why StandardScaler? What does fit_transform vs transform mean?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">StandardScaler transforms each feature to <span class="hl">mean=0, std=1</span>. Formula: (x - mean) / std.<br><br>Needed because features had very different ranges: Flow Byts/s can be millions while flag counts are 0 or 1. Without scaling, large-range features dominate models like SVM and KNN.<br><br><span class="hl">fit_transform(X_train)</span> = learn mean &amp; std FROM training data AND scale it.<br><span class="hl">transform(X_test)</span> = apply the SAME learned values to test data.<br><br>NEVER fit on test data. That would let the scaler "see" test statistics before evaluation = data leakage.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q3</span><span>What is VIF? Why threshold 10 and not something else?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a"><span class="hl">VIF = Variance Inflation Factor</span>. Measures how much one feature can be predicted from ALL others combined &mdash; multicollinearity.<br><br>VIF = 1: completely independent. Keep.<br>VIF 1-5: low multicollinearity. Acceptable.<br>VIF 5-10: moderate. Borderline.<br>VIF &gt; 10: highly redundant, adds no new information, destabilizes model. Remove.<br><br>Threshold 10 is the standard accepted value in regression statistics literature. VIF filtering is different from correlation filtering &mdash; correlation checks pairs, VIF checks each feature against ALL others simultaneously. We removed 16 features. 46 &#8594; 28.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q4</span><span>What is corr.iloc[i,j] doing? Why np.triu?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a"><code>corr = X.corr().abs()</code> creates a matrix. Every cell [i,j] = absolute Pearson correlation between feature i and feature j. 0 = no relation, 1 = identical.<br><br><code>corr.iloc[i,j]</code> accesses the value at row index i, column index j using integer position.<br><br><span class="hl">Why upper triangle (np.triu)?</span> The matrix is symmetric: corr[A,B] = corr[B,A]. If we check all cells, we'd flag each pair twice and potentially drop both features. <code>np.triu(ones, k=1)</code> keeps only cells strictly above the diagonal (k=1 skips diagonal). So each pair is checked exactly once, and only one of the two correlated features gets dropped.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q5</span><span>Why were outliers kept instead of removed?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">Outliers were detected using IQR and <span class="hl">intentionally kept</span>:<br><br>SYN Flood = extreme packets/sec &mdash; removing this erases the SYN Flood signature.<br>UDP Flood = extreme bytes/sec &mdash; same issue.<br>Slowloris = unusually long connection duration.<br><br>In IDS, extreme values ARE the attack patterns. Removing them would make attacks undetectable. StandardScaler was applied instead to reduce the numerical impact of extreme values without discarding any rows.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q6</span><span>Why LabelEncoder not OneHotEncoder?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">The Label column is the <span class="hl">target variable (y)</span>, not an input feature (X).<br><br>All sklearn classifiers expect y as a 1D integer array. LabelEncoder gives: Benign=0, HTTP_Flood=1, SYN_Flood=2, Slowloris=3, UDP_Flood=4. Perfect.<br><br>OneHotEncoder creates multiple binary columns &mdash; used for input categorical features to avoid implying an ordinal relationship. For the output target in multi-class classification, a single integer per class is what every model API expects.</div></div>
+</div>
+</section>
+<section class="csec" id="modelsqna">
+<div class="ci">
+<p class="sec-title">Models Q&amp;A</p>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q1</span><span>Why is Random Forest best? How is it different from a single Decision Tree?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">Random Forest = <span class="hl">100 independent Decision Trees with majority vote</span>.<br><br>Each tree: trained on a random sample of rows AND random subset of features (bagging). Individual trees may overfit but the majority vote cancels errors out.<br><br>Decision Tree with max_depth=4 is deliberately limited &mdash; it can only ask 4 levels of questions. Not enough for complex traffic patterns.<br><br>Random Forest doesn't need this restriction because aggregation itself prevents overfitting. Result: 99.97% accuracy, only 2 misclassifications out of 15,043 test samples.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q2</span><span>What does random_state=42 mean? Why 42?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a"><code>random_state=42</code> seeds the pseudo-random number generator so every random operation (row shuffling, feature subsets in RF, train/test split) produces the <span class="hl">exact same result every run</span>. This is reproducibility.<br><br><span class="hl">Why 42?</span> Completely arbitrary. It became a convention from "The Hitchhiker's Guide to the Galaxy" where 42 is "the answer to life, the universe, and everything." You could use 0, 1, or any integer and get the same reproducibility guarantee &mdash; just a different random sequence.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q3</span><span>Accuracy vs F1-Score &mdash; which matters more for IDS?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a"><span class="hl">Accuracy</span> = correct / total. Simple but misleading with imbalanced classes.<br><span class="hl">F1-Score (weighted)</span> = harmonic mean of Precision and Recall, weighted by class size.<br><br>For IDS: <span class="hl">F1 matters more</span>.<br>False Negatives (missed attacks) = security breach.<br>False Positives (false alarms) = analyst fatigue.<br>F1 balances both.<br><br>In our case both metrics are nearly identical because SMOTE balanced the classes, making accuracy reliable too. Without balancing, a model scoring 95% accuracy by always predicting "Benign" would be worthless.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q4</span><span>Why was SVM the slowest? Could we use it for real-time IDS?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">SVM with RBF kernel has <span class="hl">O(n^2) to O(n^3) training complexity</span>. With 81,525 training samples this is enormous &mdash; 44 seconds vs Decision Tree's 0.34s.<br><br><span class="hl">Why RBF?</span> Traffic has non-linear decision boundaries. RBF maps data to higher dimensions for linear separation there. C=1.0 = regularization balance. gamma='scale' = 1/(n_features * variance).<br><br><span class="hl">Real-time IDS?</span> SVM is less practical than Random Forest for deployment because training and prediction are both slow. Random Forest was chosen for the IDS implementation instead.</div></div>
+</div>
+</section>
+<section class="csec" id="idsqna">
+<div class="ci">
+<p class="sec-title">IDS Q&amp;A &mdash; ids.py Deep Dive</p>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q1</span><span>Walk me through ids.py. What does the whole system do?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">The IDS is a real-time traffic classifier with 7 components:<br><br>1. <span class="hl">Load model &amp; scaler:</span> joblib.load('rf_model.pkl') and scaler.pkl. Trained Random Forest + StandardScaler.<br>2. <span class="hl">FEATURE_NAMES:</span> Exactly the 28 features in training order. Values must match this order for prediction to work.<br>3. <span class="hl">FlowTracker:</span> get_flow_key() = (src_ip, dst_ip, dst_port, protocol) tuple. add_packet() groups packets by flow key.<br>4. <span class="hl">detect_attack():</span> SYN-only TCP &gt;60% = SYN Flood 95%. UDP &ge;10 = UDP Flood 93%. PSH+ACK port 80/443 = HTTP Flood 90%. Slow TCP port 80 = Slowloris 88%.<br>5. <span class="hl">classify_flow():</span> Calls detect_attack(), returns (label, confidence, src, dst).<br>6. <span class="hl">IDSApp GUI:</span> Tkinter. Interface dropdown, Attacker IP field, Start/Stop buttons, live traffic log table.<br>7. <span class="hl">sniff():</span> Scapy BPF filter 'src host {attacker}'. Every 3 seconds: classify flows with &ge;5 packets.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q2</span><span>Why Random Forest for IDS and not KNN which was 2nd?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">KNN has NO real training phase &mdash; it stores all 81,525 training samples. At prediction time, for every new network packet, it must compare against ALL 81,525 stored flows to find 5 nearest neighbors.<br><br>For real-time IDS this is too slow &mdash; network traffic arrives continuously. Random Forest makes predictions instantly by traversing 100 trees.<br><br>Random Forest also has better explainability (feature importance built in) and is more robust to feature scale variations across different network environments.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q3</span><span>Why are the detection confidence values 95%, 93%, 90%, 88%?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">Values reflect the relative distinctiveness of each attack pattern:<br><br><span class="hl">SYN Flood 95%:</span> Most distinctive &mdash; &gt;60% SYN-only TCP packets is an unmistakable pattern.<br><span class="hl">UDP Flood 93%:</span> Clear but UDP could be legitimate heavy traffic in some environments.<br><span class="hl">HTTP Flood 90%:</span> PSH+ACK on port 80 is harder to distinguish from heavy legitimate HTTP.<br><span class="hl">Slowloris 88%:</span> Slow TCP connections on port 80 hardest to distinguish from slow legitimate clients.<br><span class="hl">Benign 85%:</span> Default when no attack pattern matches.<br><br>More distinctive pattern = higher assigned confidence.</div></div>
+</div>
+</section>
+<section class="csec" id="attacksqna">
+<div class="ci">
+<p class="sec-title">Attacks Q&amp;A &mdash; Lab &amp; Attacks</p>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q1</span><span>Describe the lab topology. Why 3 VMs specifically?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">Isolated virtual network on <span class="hl">192.168.104.0/24</span> in Oracle VirtualBox. All VMs connected via Host-Only adapter with Promiscuous Mode "Allow All".<br><br><span class="hl">Kali Linux &mdash; 192.168.104.50:</span> Attacker &amp; Monitor. Runs DDoS tools AND Wireshark simultaneously.<br><span class="hl">Windows 10 &mdash; 192.168.104.10:</span> Normal Client. Generates benign traffic via browser, curl, wget, PowerShell.<br><span class="hl">Windows Server 2022 &mdash; 192.168.104.100:</span> Target. IIS web server. Receives both attack and benign traffic.<br><br><span class="hl">Why 3?</span> Models a smart city segment: citizen, service provider, threat actor. Generates realistic bidirectional traffic from a single monitoring point &mdash; how real IDS sensors work.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q2</span><span>Explain all 4 attacks and the exact commands used</span><span class="qa-arr">&#9662;</span></div><div class="qa-a"><span class="hl">SYN Flood:</span> <code>sudo hping3 -S -p 80 -c 500 --faster 192.168.104.100</code><br>Sends TCP SYN without completing handshake. Server allocates resources for each half-open connection until table exhausted. IDS: &gt;60% SYN-only.<br><br><span class="hl">UDP Flood:</span> <code>sudo nping --udp -p 40000-41000 --count 1000 --rate 100 192.168.104.100</code><br>UDP packets to random high ports. Server sends ICMP unreachable for each, consuming bandwidth. IDS: proto=17, &ge;10 packets.<br><br><span class="hl">HTTP Flood:</span> <code>ab -n 10000 -c 100 http://192.168.104.100/</code><br>10,000 GET requests with 100 concurrent connections. Exhausts web server. IDS: many PSH+ACK to port 80.<br><br><span class="hl">Slowloris:</span> <code>slowhttptest -c 100 -r 10 -H -g -o slowloris_stats -i 10 -t GET -u http://192.168.104.100</code><br>100 partial connections, headers sent every 10 seconds, kept open indefinitely. IDS: slow TCP to port 80.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q3</span><span>What is CICFlowMeter and why was it used?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a"><span class="hl">CICFlowMeter</span> = network traffic flow analyzer by the Canadian Institute for Cybersecurity. Converts PCAP files into CSV with 83 flow-level statistical features.<br><br>ML models cannot process raw packet bytes. CICFlowMeter transforms packets into statistics: duration, packet counts in both directions, byte counts, TCP flag counts, inter-arrival times, min/max/mean/std of packet sizes.<br><br>5 PCAPs &#8594; CICFlowMeter &#8594; 5 CSVs with 83 features &#8594; labeled in Colab &#8594; merged = 95,153 rows &#8594; feature engineering &#8594; 75,211 rows, 28 features.</div></div>
+<div class="qa"><div class="qa-q" onclick="togQA(this)"><span class="qa-badge">Q4</span><span>Why Promiscuous Mode on Kali? Why not just capture Kali's own traffic?</span><span class="qa-arr">&#9662;</span></div><div class="qa-a">Normally a NIC only receives packets addressed TO it. With <span class="hl">Promiscuous Mode "Allow All"</span>, Kali's interface captures ALL traffic on the virtual switch &mdash; including traffic between Windows 10 and Windows Server that isn't addressed to Kali.<br><br>This is essential: we need BOTH benign traffic (Win10 &#8596; Server) AND attack traffic (Kali &#8594; Server) in the dataset. Capturing only Kali's own traffic would miss all the benign flows generated by Windows 10.<br><br>This mirrors real IDS deployment: one monitoring tap sees everything on the network segment.</div></div>
+</div>
+</section>
+<section class="csec" id="keynumbers">
+<div class="ci">
+<p class="sec-title">Key Numbers &mdash; Memorize Cold</p>
+<div class="num-grid">
+  <div class="nc"><div class="nc-v">95,153</div><div class="nc-l">Total rows before cleaning</div></div>
+  <div class="nc"><div class="nc-v">75,211</div><div class="nc-l">Rows after removing duplicates</div></div>
+  <div class="nc"><div class="nc-v">19,918</div><div class="nc-l">Duplicate rows removed</div></div>
+  <div class="nc"><div class="nc-v">83</div><div class="nc-l">Raw features from CICFlowMeter</div></div>
+  <div class="nc"><div class="nc-v">28</div><div class="nc-l">Final features after engineering</div></div>
+  <div class="nc"><div class="nc-v">5</div><div class="nc-l">Traffic classes (Benign + 4 attacks)</div></div>
+  <div class="nc"><div class="nc-v">81,525</div><div class="nc-l">Training samples after SMOTE</div></div>
+  <div class="nc"><div class="nc-v">15,043</div><div class="nc-l">Test samples (never touched)</div></div>
+  <div class="nc"><div class="nc-v">16,305</div><div class="nc-l">Samples per class after SMOTE</div></div>
+  <div class="nc"><div class="nc-v">0.9997</div><div class="nc-l">Random Forest accuracy &mdash; BEST</div></div>
+  <div class="nc"><div class="nc-v">0.9994</div><div class="nc-l">KNN (2nd best)</div></div>
+  <div class="nc"><div class="nc-v">0.9509</div><div class="nc-l">Decision Tree (lowest &mdash; depth=4)</div></div>
+  <div class="nc"><div class="nc-v">100</div><div class="nc-l">Trees in Random Forest</div></div>
+  <div class="nc"><div class="nc-v">4</div><div class="nc-l">Decision Tree max depth</div></div>
+  <div class="nc"><div class="nc-v">5</div><div class="nc-l">KNN neighbors (k)</div></div>
+  <div class="nc"><div class="nc-v">33</div><div class="nc-l">Features removed by correlation</div></div>
+  <div class="nc"><div class="nc-v">16</div><div class="nc-l">Features removed by VIF</div></div>
+  <div class="nc"><div class="nc-v">0</div><div class="nc-l">Missing values in dataset</div></div>
+</div>
+</div>
+</section>
+<section class="csec" id="team">
+<div class="ci">
+<p class="sec-title">Team &amp; Contributions</p>
+<div class="team-grid">
+  <div class="tc"><div class="ta">RM</div><div class="tn">Rana Mohamed Ebrahim</div><div class="tid">202300394</div><div class="trole">Lab Setup &amp; Data Preparation</div><ul class="tl"><li>Lab topology design &amp; VM setup</li><li>Data preparation &amp; cleaning pipeline</li><li>PCAP to CSV via CICFlowMeter</li><li>Report writing &amp; compilation</li><li>Tasks 1, 2, 7</li></ul></div>
+  <div class="tc"><div class="ta">FA</div><div class="tn">Fatema Almeamari</div><div class="tid">202301773</div><div class="trole">Feature Engineering Lead</div><ul class="tl"><li>Feature selection &amp; engineering pipeline</li><li>Correlation analysis (threshold &gt;0.9)</li><li>VIF multicollinearity analysis</li><li>Removed 49 redundant features</li><li>Tasks 4, 7</li></ul></div>
+  <div class="tc"><div class="ta">MA</div><div class="tn">Maryam Alhawaj</div><div class="tid">202202093</div><div class="trole">Preprocessing &amp; ML Models</div><ul class="tl"><li>Full preprocessing pipeline</li><li>Label encoding &amp; feature scaling</li><li>SMOTE class balancing</li><li>All 5 ML models training &amp; evaluation</li><li>Tasks 5, 6, 7</li></ul></div>
+  <div class="tc"><div class="ta">SA</div><div class="tn">Sumaya Matiur</div><div class="tid">202201331</div><div class="trole">Attack Simulation &amp; IDS Testing</div><ul class="tl"><li>All 4 attack types simulation</li><li>Benign traffic generation (Windows 10)</li><li>Wireshark PCAP capture &amp; labeling</li><li>IDS real-time detection testing</li><li>Tasks 3, 7</li></ul></div>
+</div>
+<div style="margin-top:40px;">
+<p class="sec-title">Workload Summary</p>
+<div class="tbl-wrap"><table>
+  <thead><tr><th>Student</th><th>ID</th><th>Assigned</th><th>Completed</th><th>Main Tasks</th></tr></thead>
+  <tbody>
+    <tr><td>Rana Mohamed Ebrahim Darwish Mohamed</td><td class="td-id">202300394</td><td>25%</td><td style="color:#06d6a0">100%</td><td>1, 2, 7</td></tr>
+    <tr><td>Fatema Almeamari</td><td class="td-id">202301773</td><td>25%</td><td style="color:#06d6a0">100%</td><td>4, 7</td></tr>
+    <tr><td>Maryam Alhawaj</td><td class="td-id">202202093</td><td>25%</td><td style="color:#06d6a0">100%</td><td>5, 6, 7</td></tr>
+    <tr><td>Sumaya Matiur</td><td class="td-id">202201331</td><td>25%</td><td style="color:#06d6a0">100%</td><td>3, 7</td></tr>
+  </tbody>
+</table></div>
+</div>
+</div>
+</section>
+<section class="csec" id="references">
+<div class="ci">
+<p class="sec-title">References &mdash; APA Citations</p>
+<div class="ref"><span class="rn">[1]</span><div class="rt">Applications | Research | Canadian Institute for Cybersecurity | UNB. (n.d.). <a href="https://www.unb.ca/cic/research/applications.html" target="_blank">www.unb.ca/cic/research/applications.html</a></div></div>
+<div class="ref"><span class="rn">[2]</span><div class="rt">Aviv, D., &amp; Tan, S. (2026, April 6). Why cybersecurity threats are growing. <em>TIME</em>. <a href="https://time.com/7382979/cybersecurity-threats-are-growing/" target="_blank">time.com</a></div></div>
+<div class="ref"><span class="rn">[3]</span><div class="rt">Google Colab. (2019). <em>Google.com.</em> <a href="https://colab.research.google.com" target="_blank">colab.research.google.com</a></div></div>
+<div class="ref"><span class="rn">[4]</span><div class="rt">pandas. (n.d.). pandas.DataFrame.drop_duplicates. <a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.drop_duplicates.html" target="_blank">pandas.pydata.org</a></div></div>
+<div class="ref"><span class="rn">[5]</span><div class="rt">scikit-learn. (n.d.). StandardScaler. <a href="https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html" target="_blank">scikit-learn.org</a></div></div>
+<div class="ref"><span class="rn">[6]</span><div class="rt">SentinelOne. (2026, May 11). AI-Powered Cybersecurity vs. Traditional Security Tools. <a href="https://www.sentinelone.com/cybersecurity-101/data-and-ai/ai-powered-cybersecurity-vs-traditional-security-tools/" target="_blank">sentinelone.com</a></div></div>
+<div class="ref"><span class="rn">[7]</span><div class="rt">slowhttptest | Kali Linux Tools. (n.d.). <a href="https://www.kali.org/tools/slowhttptest/" target="_blank">kali.org/tools/slowhttptest</a></div></div>
+<div class="ref"><span class="rn">[8]</span><div class="rt">University of Memphis. (n.d.). The Role of Feature Engineering in Machine Learning. <a href="https://www.irejournals.com/formatedpaper/1707510.pdf" target="_blank">irejournals.com</a></div></div>
+<div class="ref"><span class="rn">[9]</span><div class="rt">W3Schools.com. (n.d.). Python ML Confusion Matrix. <a href="https://www.w3schools.com/python/python_ml_confusion_matrix.asp" target="_blank">w3schools.com</a></div></div>
+</div>
+</section>
+<footer style="padding:40px 24px;text-align:center;border-top:1px solid #1e1e2e;">
+  <p style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6b6b80;">IT8520 &middot; Digital Transformation &middot; Bahrain Polytechnic &middot; 2026</p>
+</footer>
+<script>
+function tick(){
+  var t=new Date('2026-06-04T10:00:00+03:00').getTime()-Date.now();
+  var el=document.getElementById('cd-status');
+  if(t<=0){['cd-d','cd-h','cd-m','cd-s'].forEach(function(i){document.getElementById(i).textContent='00';});if(el)el.textContent='VIVA IS NOW!';return;}
+  var d=Math.floor(t/86400000),h=Math.floor(t%86400000/3600000),m=Math.floor(t%3600000/60000),s=Math.floor(t%60000/1000);
+  document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+  if(el){
+    if(d<1){el.style.color='#e63946';el.textContent='LESS THAN 24 HOURS — FINAL REVIEW MODE';}
+    else if(d<=3){el.style.color='#f4a261';el.textContent='Final stretch — review all Q&A now';}
+    else{el.style.color='#06d6a0';el.textContent='You have time — study systematically';}
+  }
+}
+setInterval(tick,1000);tick();
+function tog(hdr){
+  var b=hdr.nextElementSibling,a=hdr.querySelector('.ctog'),o=b.classList.contains('open');
+  b.classList.toggle('open',!o);a.classList.toggle('open',!o);
+}
+function togQA(q){
+  var a=q.nextElementSibling,r=q.querySelector('.qa-arr'),o=a.classList.contains('open');
+  a.classList.toggle('open',!o);r.classList.toggle('open',!o);
+}
+</script>
+</body>
+</html>
